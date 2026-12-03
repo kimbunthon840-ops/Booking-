@@ -1,0 +1,627 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+}
+
+html:lang(km) * {
+    font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #0b2533;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    color: #1e293b;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ផ្ទៃខាងក្រោយមានចលនា (Motion Background) */
+.bg-motion {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-motion-image {
+    position: absolute;
+    inset: -6%;
+    background: url('images/bus-bg.jpg') center center / cover no-repeat;
+    animation: highwayCruise 26s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.bg-motion-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        125deg,
+        rgba(15, 118, 110, 0.72) 0%,
+        rgba(2, 132, 199, 0.52) 38%,
+        rgba(14, 165, 233, 0.42) 68%,
+        rgba(15, 23, 42, 0.84) 100%
+    );
+    background-size: 240% 240%;
+    animation: gradientDrift 16s ease-in-out infinite;
+    will-change: background-position;
+}
+
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.42;
+    will-change: transform;
+}
+
+.orb-1 {
+    width: 420px;
+    height: 420px;
+    top: 10%;
+    left: -8%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.75), transparent 70%);
+    animation: orbFloatA 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 460px;
+    height: 460px;
+    bottom: -10%;
+    right: -8%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.45), transparent 70%);
+    animation: orbFloatB 22s ease-in-out infinite alternate;
+}
+
+.bg-streaks {
+    position: absolute;
+    inset: 0;
+}
+
+.streak {
+    position: absolute;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), rgba(56, 189, 248, 0.8), transparent);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.s1 { top: 24%; width: 180px; animation: streakFly 5.5s linear infinite 0s; }
+.s2 { top: 44%; width: 240px; animation: streakFly 7s linear infinite 1.8s; }
+.s3 { top: 62%; width: 150px; animation: streakFly 6s linear infinite 3.2s; }
+.s4 { top: 76%; width: 280px; animation: streakFly 4.8s linear infinite 0.9s; }
+.s5 { top: 86%; width: 210px; animation: streakFly 6.4s linear infinite 2.6s; }
+
+@keyframes highwayCruise {
+    0% {
+        transform: scale(1.03) translate3d(-1.5%, 0.6%, 0);
+    }
+    100% {
+        transform: scale(1.11) translate3d(1.5%, -1%, 0);
+    }
+}
+
+@keyframes gradientDrift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes orbFloatA {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(120px, 60px, 0) scale(1.18); }
+}
+
+@keyframes orbFloatB {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-110px, -70px, 0) scale(1.15); }
+}
+
+@keyframes streakFly {
+    0% {
+        transform: translate3d(-320px, 0, 0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.55;
+    }
+    85% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: translate3d(115vw, 0, 0);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-motion-image,
+    .bg-motion-gradient,
+    .bg-orb,
+    .streak {
+        animation: none;
+    }
+}
+
+header {
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.78), rgba(2, 132, 199, 0.68));
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.24);
+    color: white;
+    text-align: center;
+    padding: 1.75rem 1rem 2.25rem;
+    position: relative;
+}
+
+header h1 {
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    margin-bottom: 0.35rem;
+}
+
+header p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.lang-switcher {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(15, 23, 42, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 0.32rem;
+    border-radius: 999px;
+    margin-bottom: 1.15rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.16);
+}
+
+.lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.92);
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.lang-flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: block;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.lang-btn.active {
+    background: #ffffff;
+    color: #0f766e;
+    box-shadow: 0 3px 10px rgba(2, 6, 23, 0.18);
+}
+
+/* របារអក្សររត់ (Running Ticker) */
+.ticker-bar {
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 18px rgba(2, 6, 23, 0.22);
+    padding: 0.6rem 1rem;
+    overflow: hidden;
+}
+
+.ticker-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.ticker-badge {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    white-space: nowrap;
+}
+
+.ticker-viewport {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerScroll 36s linear infinite;
+}
+
+.ticker-bar:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    white-space: nowrap;
+}
+
+.ticker-item {
+    color: #f8fafc;
+    font-size: 0.94rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.ticker-sep {
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+@keyframes tickerScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+    }
+}
+
+.container {
+    max-width: 960px;
+    margin: 2.25rem auto;
+    padding: 0 1rem 2.5rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    padding: 1.75rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 1rem;
+}
+
+#busListSection h2 {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    padding-left: 0.25rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ទម្រង់ស្វែងរក */
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.8rem 1.25rem;
+    background: linear-gradient(135deg, #0284c7, #0f766e);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34);
+}
+
+/* បញ្ជីជើងឡាន */
+.bus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.bus-item {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 1.25rem 1.35rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-left: 5px solid #0284c7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.bus-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+}
+
+.bus-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f766e;
+}
+
+.btn-select {
+    padding: 0.65rem 1.25rem;
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-left: 0.8rem;
+    transition: transform 0.15s, filter 0.2s;
+}
+
+.btn-select:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* ផ្នែករើសកៅអី និងព័ត៌មាន */
+.selected-bus-info {
+    background: #e0f2fe;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    color: #0369a1;
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 700px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.seat-container {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.box {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.box.available { background: #ffffff; border: 1px solid #94a3b8; }
+.box.selected { background: #0284c7; }
+.box.occupied { background: #cbd5e1; }
+
+.bus-front {
+    background: #e2e8f0;
+    padding: 0.4rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.seat {
+    padding: 0.6rem 0;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+}
+
+.seat:hover:not(.occupied) {
+    border-color: #0284c7;
+}
+
+.seat.selected {
+    background: #0284c7;
+    color: white;
+    border-color: #0284c7;
+}
+
+.seat.occupied {
+    background: #cbd5e1;
+    color: #64748b;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.passenger-form input {
+    margin-bottom: 1rem;
+}
+
+.summary-preview {
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* ប៊ូតុង Reset */
+.reset-container {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.btn-reset {
+    padding: 0.65rem 1.35rem;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-reset:hover {
+    background: rgba(15, 23, 42, 0.88);
+    transform: translateY(-1px);
+}
+
+/* ផ្ទាំង Modal សង្ខេប និងបញ្ជាក់ */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 1.8rem;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.demo-badge {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 0.6rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin: 1rem 0;
+    border: 1px solid #fde68a;
+}
+
+.summary-list p {
+    margin-bottom: 0.5rem;
+    border-bottom: 1px dashed #e2e8f0;
+    padding-bottom: 0.3rem;
+}

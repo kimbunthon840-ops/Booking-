@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធកក់សំបុត្រឡានក្រុង (គំរូសាកល្បង)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ផ្ទៃខាងក្រោយមានចលនា (Animated Motion Background) -->
+    <div class="bg-motion" aria-hidden="true">
+        <div class="bg-motion-image"></div>
+        <div class="bg-motion-gradient"></div>
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-streaks">
+            <span class="streak s1"></span>
+            <span class="streak s2"></span>
+            <span class="streak s3"></span>
+            <span class="streak s4"></span>
+            <span class="streak s5"></span>
+        </div>
+    </div>
+
+    <header>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="km" onclick="setLanguage('km')">
+                <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true">
+                    <rect width="24" height="16" fill="#032EA1"/>
+                    <rect y="4" width="24" height="8" fill="#E00025"/>
+                    <path d="M7.5 11h9v-.8h-9v.8zm1-1h7v-.8h-7v.8zm1.2-.8h4.6V7.5L13.5 6.8v-.7L12 5l-1.5 1.1v.7l-.8.7v1.7zm-1.4 0h1V7.6l-.5-.6-.5.6v1.6zm6.4 0h1V7.6l-.5-.6-.5.6v1.6z" fill="#FFFFFF"/>
+                </svg>
+                <span>ខ្មែរ</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">
+                <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true">
+                    <clipPath id="ukClip"><rect width="24" height="16"/></clipPath>
+                    <g clip-path="url(#ukClip)">
+                        <rect width="24" height="16" fill="#012169"/>
+                        <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"/>
+                        <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/>
+                        <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5"/>
+                        <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/>
+                    </g>
+                </svg>
+                <span>English</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">
+                <svg class="lang-flag" viewBox="0 0 24 16" aria-hidden="true">
+                    <rect width="24" height="16" fill="#DE2910"/>
+                    <polygon points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0" fill="#FFDE00"/>
+                    <circle cx="8.6" cy="2.1" r="0.65" fill="#FFDE00"/>
+                    <circle cx="9.8" cy="3.5" r="0.65" fill="#FFDE00"/>
+                    <circle cx="9.8" cy="5.4" r="0.65" fill="#FFDE00"/>
+                    <circle cx="8.6" cy="6.8" r="0.65" fill="#FFDE00"/>
+                </svg>
+                <span>中文</span>
+            </button>
+        </div>
+        <h1 data-i18n="headerTitle">🚌 ប្រព័ន្ធកក់សំបុត្រឡានក្រុង</h1>
+        <p data-i18n="headerSubtitle">គំរូប្រព័ន្ធស្វែងរកជើងឡាន និងជ្រើសរើសកន្លែងអង្គុយ (សម្រាប់ការសិក្សា)</p>
+    </header>
+
+    <!-- របារអក្សររត់បង្ហាញព័ត៌មាន និងជើងឡានពេញនិយម -->
+    <div class="ticker-bar" aria-label="Travel announcements">
+        <div class="ticker-inner">
+            <span class="ticker-badge" data-i18n="tickerBadge">📢 ដំណឹងពិសេស</span>
+            <div class="ticker-viewport">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- ជំហានទី ១៖ ស្វែងរកជើងឡាន -->
+        <section class="card search-box">
+            <h2 data-i18n="step1Title">១. ស្វែងរកជើងឡានធ្វើដំណើរ</h2>
+            <form id="searchForm" class="search-grid">
+                <div>
+                    <label for="origin" data-i18n="originLabel">ទីតាំងចេញដំណើរ៖</label>
+                    <select id="origin" required>
+                        <option value="សៀមរាប" selected>សៀមរាប</option>
+                        <option value="ភ្នំពេញ">ភ្នំពេញ</option>
+                        <option value="កណ្តាល">កណ្តាល</option>
+                        <option value="កំពង់ចាម">កំពង់ចាម</option>
+                        <option value="កំពង់ឆ្នាំង">កំពង់ឆ្នាំង</option>
+                        <option value="កំពង់ធំ">កំពង់ធំ</option>
+                        <option value="កំពង់ស្ពឺ">កំពង់ស្ពឺ</option>
+                        <option value="កំពត">កំពត</option>
+                        <option value="កែប">កែប</option>
+                        <option value="កោះកុង">កោះកុង</option>
+                        <option value="ក្រចេះ">ក្រចេះ</option>
+                        <option value="តាកែវ">តាកែវ</option>
+                        <option value="ត្បូងឃ្មុំ">ត្បូងឃ្មុំ</option>
+                        <option value="បន្ទាយមានជ័យ">បន្ទាយមានជ័យ</option>
+                        <option value="បាត់ដំបង">បាត់ដំបង</option>
+                        <option value="ប៉ៃលិន">ប៉ៃលិន</option>
+                        <option value="ពោធិ៍សាត់">ពោធិ៍សាត់</option>
+                        <option value="ព្រះវិហារ">ព្រះវិហារ</option>
+                        <option value="ព្រះសីហនុ">ព្រះសីហនុ</option>
+                        <option value="ព្រៃវែង">ព្រៃវែង</option>
+                        <option value="មណ្ឌលគិរី">មណ្ឌលគិរី</option>
+                        <option value="រតនគិរី">រតនគិរី</option>
+                        <option value="ស្ទឹងត្រែង">ស្ទឹងត្រែង</option>
+                        <option value="ស្វាយរៀង">ស្វាយរៀង</option>
+                        <option value="ឧត្តរមានជ័យ">ឧត្តរមានជ័យ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="destination" data-i18n="destinationLabel">ទិសដៅ៖</label>
+                    <select id="destination" required>
+                        <option value="ភ្នំពេញ" selected>ភ្នំពេញ</option>
+                        <option value="សៀមរាប">សៀមរាប</option>
+                        <option value="កណ្តាល">កណ្តាល</option>
+                        <option value="កំពង់ចាម">កំពង់ចាម</option>
+                        <option value="កំពង់ឆ្នាំង">កំពង់ឆ្នាំង</option>
+                        <option value="កំពង់ធំ">កំពង់ធំ</option>
+                        <option value="កំពង់ស្ពឺ">កំពង់ស្ពឺ</option>
+                        <option value="កំពត">កំពត</option>
+                        <option value="កែប">កែប</option>
+                        <option value="កោះកុង">កោះកុង</option>
+                        <option value="ក្រចេះ">ក្រចេះ</option>
+                        <option value="តាកែវ">តាកែវ</option>
+                        <option value="ត្បូងឃ្មុំ">ត្បូងឃ្មុំ</option>
+                        <option value="បន្ទាយមានជ័យ">បន្ទាយមានជ័យ</option>
+                        <option value="បាត់ដំបង">បាត់ដំបង</option>
+                        <option value="ប៉ៃលិន">ប៉ៃលិន</option>
+                        <option value="ពោធិ៍សាត់">ពោធិ៍សាត់</option>
+                        <option value="ព្រះវិហារ">ព្រះវិហារ</option>
+                        <option value="ព្រះសីហនុ">ព្រះសីហនុ</option>
+                        <option value="ព្រៃវែង">ព្រៃវែង</option>
+                        <option value="មណ្ឌលគិរី">មណ្ឌលគិរី</option>
+                        <option value="រតនគិរី">រតនគិរី</option>
+                        <option value="ស្ទឹងត្រែង">ស្ទឹងត្រែង</option>
+                        <option value="ស្វាយរៀង">ស្វាយរៀង</option>
+                        <option value="ឧត្តរមានជ័យ">ឧត្តរមានជ័យ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="travelDate" data-i18n="travelDateLabel">កាលបរិច្ឆេទធ្វើដំណើរ៖</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+
+                <div class="btn-align">
+                    <button type="submit" class="btn-primary" data-i18n="searchBtn">ស្វែងរកជើងឡាន</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ជំហានទី ២៖ បញ្ជីជើងឡានគំរូ -->
+        <section id="busListSection" class="hidden">
+            <h2><span data-i18n="step2Prefix">២. ជ្រើសរើសជើងឡាន (</span><span id="routeTitle"></span><span data-i18n="step2Suffix">)</span></h2>
+            <div id="busResults" class="bus-list"></div>
+        </section>
+
+        <!-- ជំហានទី ៣៖ ជ្រើសរើសកៅអី និងបញ្ចូលព័ត៌មាន -->
+        <section id="bookingSection" class="card hidden">
+            <h2 data-i18n="step3Title">៣. ជ្រើសរើសកន្លែងអង្គុយ និងបញ្ចូលព័ត៌មាន</h2>
+            <p class="selected-bus-info" id="selectedBusInfo"></p>
+
+            <div class="booking-layout">
+                <!-- ផ្នែកប្លង់កៅអី -->
+                <div class="seat-container">
+                    <div class="seat-legend">
+                        <span><i class="box available"></i> <span data-i18n="seatAvailable">ទំនេរ</span></span>
+                        <span><i class="box selected"></i> <span data-i18n="seatSelected">បានរើស</span></span>
+                        <span><i class="box occupied"></i> <span data-i18n="seatOccupied">មានអ្នកកក់</span></span>
+                    </div>
+                    <div class="bus-front" data-i18n="driverSeat">កន្លែងអ្នកបើកបរ 🛞</div>
+                    <div id="seatMap" class="seat-grid"></div>
+                </div>
+
+                <!-- ផ្នែកព័ត៌មានអ្នកដំណើរ -->
+                <form id="passengerForm" class="passenger-form">
+                    <h3 data-i18n="passengerTitle">ព័ត៌មានអ្នកដំណើរ</h3>
+                    <label for="passengerName" data-i18n="passengerNameLabel">ឈ្មោះពេញ៖</label>
+                    <input type="text" id="passengerName" placeholder="ឧ. សុខ ដារ៉ា" data-i18n-placeholder="passengerNamePlaceholder" required>
+
+                    <label for="passengerPhone" data-i18n="passengerPhoneLabel">លេខទូរស័ព្ទទំនាក់ទំនង៖</label>
+                    <input type="tel" id="passengerPhone" placeholder="ឧ. 012 345 678" data-i18n-placeholder="passengerPhonePlaceholder" required>
+
+                    <div class="summary-preview">
+                        <p><span data-i18n="selectedSeatsLabel">កៅអីបានរើស៖</span> <strong id="selectedSeatsText">មិនទាន់រើស</strong></p>
+                        <p><span data-i18n="totalPriceLabel">តម្លៃសរុបប៉ាន់ស្មាន៖</span> <strong id="totalPriceText">$0</strong></p>
+                    </div>
+
+                    <button type="submit" class="btn-primary" data-i18n="reviewSummaryBtn">ពិនិត្យសេចក្តីសង្ខេប</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ប៊ូតុងសម្អាតទិន្នន័យសាកល្បង (Reset) -->
+        <div class="reset-container">
+            <button type="button" id="resetBtn" class="btn-reset" data-i18n="resetBtn">🔄 សម្អាតទិន្នន័យកក់សាកល្បង (Reset Data)</button>
+        </div>
+    </main>
+
+    <!-- ផ្ទាំងសេចក្តីសង្ខេប និងការបញ្ជាក់សាកល្បង (Modal) -->
+    <div id="summaryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
